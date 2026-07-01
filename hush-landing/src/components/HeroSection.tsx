@@ -4,16 +4,6 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import heroImage from "../../images/hero.jpeg";
 
-const NAV = [
-  "Home",
-  "Our Stories",
-  "Rooms",
-  "Workation",
-  "Gallery",
-  "FAQ's",
-  "Contact Us",
-];
-
 type HeroPhase = "intro" | "zoom" | "reveal";
 
 export function HeroSection() {
@@ -33,30 +23,7 @@ export function HeroSection() {
   const isZoomed = phase === "zoom" || isRevealed;
 
   return (
-    <section className="relative">
-      <header
-        className={`absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 md:px-12 py-6 text-white transition-all duration-700 ease-out ${
-          isRevealed
-            ? "translate-y-0 opacity-100"
-            : "-translate-y-4 opacity-0 pointer-events-none"
-        }`}
-      >
-        <span className="font-display text-xl tracking-wide">Commune 18</span>
-        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-sm tracking-wide">
-          {NAV.map((item) => (
-            <a key={item} href="#" className="hover:text-[var(--amber)] transition-colors">
-              {item}
-            </a>
-          ))}
-        </nav>
-        <a
-          href="#"
-          className="hidden lg:inline-flex items-center gap-2 text-sm tracking-wide border-b border-white/40 pb-0.5 hover:border-[var(--amber)] hover:text-[var(--amber)] transition-colors"
-        >
-          Check availability <span className="text-[var(--amber)]">●</span>
-        </a>
-      </header>
-
+    <section id="home" className="relative">
       <div className="relative h-[100dvh] min-h-screen w-full overflow-hidden">
         <div
           className={`absolute inset-0 will-change-transform transition-transform duration-[1800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${

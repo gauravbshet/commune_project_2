@@ -1,16 +1,7 @@
 import Image from "next/image";
 import logo from "../../images/logo.png";
 import { ScrollReveal } from "@/components/ScrollReveal";
-
-const MENU = [
-  "Home",
-  "Our Stories",
-  "Rooms",
-  "Workation",
-  "Gallery",
-  "FAQ's",
-  "Contact Us",
-];
+import { NAV_ITEMS } from "@/lib/site-data";
 
 const EXPERIENCES = [
   "Private Villas",
@@ -30,7 +21,7 @@ const LOCATIONS = [
 
 export function Footer() {
   return (
-    <footer className="bg-gradient-to-b from-[var(--footer)] to-[var(--footer-deep)] text-white/75">
+    <footer id="contact" className="bg-gradient-to-b from-[var(--footer)] to-[var(--footer-deep)] text-white/75">
       <ScrollReveal direction="up">
         <div className="px-6 md:px-12 lg:px-16 pt-14 pb-20 md:pb-24">
           <div className="max-w-6xl mx-auto flex flex-col gap-12 lg:flex-row lg:gap-16">
@@ -65,15 +56,15 @@ export function Footer() {
             <div className="flex-1 grid sm:grid-cols-2 xl:grid-cols-4 gap-10 lg:pt-1">
               <div>
                 <p className="text-xs tracking-widest text-white/45 mb-4">Menu</p>
-                <ul className="flex flex-col gap-2.5 text-sm normal-case">
-                  {MENU.map((item) => (
-                    <li key={item}>
-                      <a href="#" className="hover:text-[var(--amber)] transition-colors">
-                        {item}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+            <ul className="flex flex-col gap-2.5 text-sm normal-case">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.label}>
+                  <a href={item.href} className="hover:text-[var(--amber)] transition-colors">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
               </div>
 
               <div>

@@ -21,6 +21,14 @@ body {
   font-family: "Helvetica Neue", Helvetica, Arial, "Inter", sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
 .font-serif-display {
   font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
   font-weight: 500;

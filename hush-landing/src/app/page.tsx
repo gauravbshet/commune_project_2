@@ -1,22 +1,11 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { HeroSection } from "@/components/HeroSection";
+import { SiteHeader } from "@/components/SiteHeader";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { ExploreStaysSection } from "@/components/ExploreStaysSection";
 import { Footer } from "@/components/Footer";
 import { ScrollReveal } from "@/components/ScrollReveal";
-
-const COTTAGES = [
-  "Pine Haven",
-  "Cedar Grove",
-  "Juniper House",
-  "Spruce Retreat",
-  "Fir Hideaway",
-  "Evergreen House",
-  "River House",
-  "Deepwood House",
-  "North Grove",
-  "Forest Pier",
-];
 
 const ACTIVITIES = [
   {
@@ -79,10 +68,11 @@ const ACTIVITIES = [
 export default function Home() {
   return (
     <main className="min-h-screen">
+      <SiteHeader />
       <HeroSection />
 
       {/* INTRO + STATS */}
-      <section className="px-6 md:px-12 py-20 md:py-28">
+      <section id="workation" className="px-6 md:px-12 py-20 md:py-28">
         <div className="grid md:grid-cols-2 gap-10 md:gap-16">
           <ScrollReveal direction="left">
             <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">
@@ -111,7 +101,7 @@ export default function Home() {
       </section>
 
       {/* ATMOSPHERE GALLERY */}
-      <section className="px-6 md:px-12 pb-20 md:pb-28">
+      <section id="gallery" className="px-6 md:px-12 pb-20 md:pb-28">
         <ScrollReveal direction="down">
           <p className="text-xs tracking-widest text-[var(--ink-soft)] mb-6">
             FEEL OUR ATMOSPHERE
@@ -179,7 +169,7 @@ export default function Home() {
       />
 
       {/* ACTIVITIES — STORYTELLING */}
-      <section className="border-t border-[var(--line)] px-6 md:px-14 lg:px-24">
+      <section id="stories" className="border-t border-[var(--line)] px-6 md:px-14 lg:px-24">
         {/* Prelude */}
         <ScrollReveal direction="up">
           <div className="max-w-6xl pt-24 pb-16">
@@ -189,7 +179,7 @@ export default function Home() {
             <h2 className="text-4xl md:text-6xl font-extrabold max-w-2xl leading-[0.95]">
               Make Your Stay Memorable
             </h2>
-            <p className="mt-6 max-w-lg text-sm text-[var(--ink-soft)] normal-case leading-relaxed">
+            <p className="mt-6 max-w-lg text-base text-[var(--ink-soft)] normal-case leading-relaxed">
               Every hour at HUSH unfolds at your own pace. Here is how a day might look — not a schedule, just a story waiting to happen.
             </p>
           </div>
@@ -197,130 +187,87 @@ export default function Home() {
 
         {/* Chapter 1 — The Water */}
         <div className="space-y-6">
-        <StoryChapter
-          chapter="01"
-          title="The Oasis"
-          headline="You wake to light. Not an alarm."
-          story="The pool shimmers in the early hours before anyone else has thought to stir. You slip in. Cold at first, then perfect. The poolside kitchen opens quietly — someone leaves a coffee at the edge without being asked. Time stops having a number."
-          tag="Poolside Paradise · Sunlit Pool Adventures"
-          img="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1400&q=85"
-          imgAlt="Sunlit resort swimming pool in lush surroundings"
-          flip={false}
-        />
+          <StoryChapter
+            chapter="01"
+            title="The Oasis"
+            headline="You wake to light. Not an alarm."
+            story="The pool shimmers in the early hours before anyone else has thought to stir. You slip in. Cold at first, then perfect. The poolside kitchen opens quietly — someone leaves a coffee at the edge without being asked. Time stops having a number."
+            tag="Poolside Paradise · Sunlit Pool Adventures"
+            img="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=1400&q=85"
+            imgAlt="Sunlit resort swimming pool in lush surroundings"
+            flip={false}
+          />
 
-        {/* Chapter 2 — The Land */}
-        <StoryChapter
-          chapter="02"
-          title="The Garden"
-          headline="Some places are meant to be wandered."
-          story="The rose garden holds colour you did not expect this far from the city. Between the blooms, mango and sapota trees lean in — heavy, unhurried. A hanging bridge sways just enough to remind you your body is alive. The dancing bridge does the rest."
-          tag="Blooming Bliss Garden · Bridges of Delight"
-          img="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1400&q=85"
-          imgAlt="Lush tropical garden with hanging bridge"
-          flip={true}
-        />
+          {/* Chapter 2 — The Land */}
+          <StoryChapter
+            chapter="02"
+            title="The Garden"
+            headline="Some places are meant to be wandered."
+            story="The rose garden holds colour you did not expect this far from the city. Between the blooms, mango and sapota trees lean in — heavy, unhurried. A hanging bridge sways just enough to remind you your body is alive. The dancing bridge does the rest."
+            tag="Blooming Bliss Garden · Bridges of Delight"
+            img="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1400&q=85"
+            imgAlt="Lush tropical garden with hanging bridge"
+            flip={true}
+          />
 
-        {/* Chapter 3 — The Thrill */}
-        <StoryChapter
-          chapter="03"
-          title="The Playground"
-          headline="Somewhere between the archery range and the swings, you stop performing adulthood."
-          story="An arrow finds the target. Not the first one — but it finds it. Badminton on the lawn turns competitive before anyone intended. By the time you reach the carrom board, you have forgotten whatever it was you were worried about before you came."
-          tag="Adventurer's Playground · Games Galore Arena"
-          img="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=1400&q=85"
-          imgAlt="Outdoor archery and games area at a resort"
-          flip={false}
-        />
+          {/* Chapter 3 — The Thrill */}
+          <StoryChapter
+            chapter="03"
+            title="The Playground"
+            headline="Somewhere between the archery range and the swings, you stop performing adulthood."
+            story="An arrow finds the target. Not the first one — but it finds it. Badminton on the lawn turns competitive before anyone intended. By the time you reach the carrom board, you have forgotten whatever it was you were worried about before you came."
+            tag="Adventurer's Playground · Games Galore Arena"
+            img="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=1400&q=85"
+            imgAlt="Outdoor archery and games area at a resort"
+            flip={false}
+          />
 
-        {/* Chapter 4 — The Lawn */}
-        <StoryChapter
-          chapter="04"
-          title="The Lawn"
-          headline="The light turns slow. Everyone finds the grass."
-          story="The event lawn holds the kind of silence that only happens when a group of people decide — without saying anything — to simply be still. A book. A hammock. Bare feet. No agenda. This is the hour HUSH was designed around."
-          tag="Verdant Retreat & Event Lawn"
-          img="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=85"
-          imgAlt="Lush green event lawn at sunset"
-          flip={true}
-        />
+          {/* Chapter 4 — The Lawn */}
+          <StoryChapter
+            chapter="04"
+            title="The Lawn"
+            headline="The light turns slow. Everyone finds the grass."
+            story="The event lawn holds the kind of silence that only happens when a group of people decide — without saying anything — to simply be still. A book. A hammock. Bare feet. No agenda. This is the hour HUSH was designed around."
+            tag="Verdant Retreat & Event Lawn"
+            img="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=85"
+            imgAlt="Lush green event lawn at sunset"
+            flip={true}
+          />
         </div>
 
         <ScrollReveal direction="up" delay={100}>
           <div className="flex justify-center py-16 md:py-24">
-          <a
-            href="#"
-            className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-[var(--ink)]/10 bg-[var(--amber)] px-10 py-4 text-sm font-semibold tracking-[0.12em] uppercase text-[var(--ink)] shadow-[0_12px_40px_rgba(217,147,39,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--amber-dark)] hover:shadow-[0_18px_50px_rgba(217,147,39,0.35)]"
-          >
-            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full transition-transform duration-700 group-hover:translate-x-full" />
-            <span className="relative">See More</span>
-            <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--amber)] transition-transform duration-300 group-hover:translate-x-1">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 8h10M9 4l4 4-4 4"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-          </a>
+            <a
+              href="#"
+              className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-[var(--ink)]/10 bg-[var(--amber)] px-10 py-4 text-sm font-semibold tracking-[0.12em] uppercase text-[var(--ink)] shadow-[0_12px_40px_rgba(217,147,39,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--amber-dark)] hover:shadow-[0_18px_50px_rgba(217,147,39,0.35)]"
+            >
+              <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full transition-transform duration-700 group-hover:translate-x-full" />
+              <span className="relative">See More</span>
+              <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--ink)] text-[var(--amber)] transition-transform duration-300 group-hover:translate-x-1">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            </a>
           </div>
         </ScrollReveal>
       </section>
 
-      {/* EXPLORE COTTAGES */}
-      <section id="cottages" className="px-6 md:px-12 py-20 md:py-28 border-t border-[var(--line)]">
-        <ScrollReveal direction="down">
-          <h2 className="text-2xl md:text-3xl font-extrabold mb-12">
-            Explore Our Cottages
-          </h2>
-        </ScrollReveal>
-        <div className="grid md:grid-cols-[220px_1fr] gap-10 items-start">
-          <ScrollReveal direction="left">
-            <ul className="flex flex-col">
-            {COTTAGES.map((name, i) => (
-              <li
-                key={name}
-                className={`py-3 border-b border-[var(--line)] text-sm tracking-wide cursor-pointer transition-colors ${i === 0
-                  ? "text-[var(--amber)] font-semibold"
-                  : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
-                  }`}
-              >
-                {name}
-              </li>
-            ))}
-            </ul>
-          </ScrollReveal>
+      <ExploreStaysSection />
 
-          <ScrollReveal direction="right" delay={120}>
-            <div className="relative rounded-2xl overflow-hidden h-[420px]">
-              <Image
-                src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1400&q=80"
-                alt="Pine Haven cottage exterior in the forest"
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-              <div className="absolute left-6 top-6 text-white font-display text-2xl font-bold">
-                Pine Haven
-              </div>
-              <div className="absolute left-6 bottom-6 flex items-center gap-6 text-white text-xs">
-                <span>Guests 4</span>
-                <span>Bedroom 2</span>
-                <span>From $325 / night</span>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
+      <div id="faq" />
       <TestimonialsSection />
 
       <Footer />
@@ -352,9 +299,8 @@ function StoryChapter({
 
   return (
     <div
-      className={`grid md:grid-cols-2 min-h-[520px] overflow-hidden rounded-2xl ${
-        flip ? "md:[&>div:first-child]:order-2" : ""
-      }`}
+      className={`grid md:grid-cols-2 min-h-[520px] overflow-hidden rounded-2xl ${flip ? "md:[&>div:first-child]:order-2" : ""
+        }`}
     >
       <ScrollReveal direction={textDirection} className="flex flex-col justify-center px-8 md:px-16 py-16 relative">
         <span className="font-display text-[120px] font-extrabold text-[var(--ink)]/[0.04] leading-none select-none absolute top-8 left-8 md:left-12">
@@ -366,10 +312,10 @@ function StoryChapter({
         >
           {title}
         </h3>
-        <p className="mt-5 text-base md:text-lg text-[var(--ink)] font-semibold normal-case leading-snug relative max-w-md">
+        <p className="mt-5 text-lg md:text-xl text-[var(--ink)] font-semibold normal-case leading-snug relative max-w-md">
           {headline}
         </p>
-        <p className="mt-4 text-sm text-[var(--ink-soft)] normal-case leading-relaxed relative max-w-md">
+        <p className="mt-4 text-base text-[var(--ink-soft)] normal-case leading-relaxed relative max-w-md">
           {story}
         </p>
         <p className="mt-8 text-[11px] tracking-widest text-[var(--ink-soft)]/50 relative">
