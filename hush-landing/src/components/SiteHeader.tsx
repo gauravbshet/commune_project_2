@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { HERO_REVEAL_MS } from "@/lib/hero-timing";
 import { NAV_ITEMS } from "@/lib/site-data";
 
 export function SiteHeader() {
@@ -9,7 +10,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const revealTimer = window.setTimeout(() => setRevealed(true), 2600);
+    const revealTimer = window.setTimeout(() => setRevealed(true), HERO_REVEAL_MS);
 
     const onScroll = () => {
       setSolid(window.scrollY > window.innerHeight * 0.75);
