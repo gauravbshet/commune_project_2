@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --cream: #f7f4ee;
+  --cream: #F3EEE7;
   --ink: #181813;
   --ink-soft: #4a473f;
   --amber: #d99327;
   --amber-dark: #b87a1c;
-  --footer: #223a2c;
-  --footer-deep: #152a1e;
-  --forest: #2d5238;
-  --forest-mid: #356244;
+  --footer: #587a5c;
+  --footer-deep: #465f49;
+  --forest: #709775;
+  --forest-mid: #8fb394;
   --line: #e4e0d4;
 }
 
@@ -52,4 +52,41 @@ h1, h2, h3, .display {
 ::selection {
   background: var(--amber);
   color: var(--ink);
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transition:
+    opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-left {
+  transform: translateX(-40px);
+}
+
+.scroll-reveal-right {
+  transform: translateX(40px);
+}
+
+.scroll-reveal-up {
+  transform: translateY(40px);
+}
+
+.scroll-reveal-down {
+  transform: translateY(-40px);
+}
+
+.scroll-reveal-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

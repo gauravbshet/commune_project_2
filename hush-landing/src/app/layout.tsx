@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "HUSH — A Quiet Place You Can Rely On",
+  title: "COMMUNE 18 — A Quiet Place You Can Rely On",
   description:
     "Secluded cottages in nature, where everything is under control — even during blackouts. A luxury retreat 30 km from Kyiv.",
 };

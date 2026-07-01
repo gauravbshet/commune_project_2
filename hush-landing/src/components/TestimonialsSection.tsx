@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 const REVIEWS = [
   {
@@ -110,11 +111,14 @@ export function TestimonialsSection() {
   return (
     <section className="bg-[var(--cream)] px-6 md:px-12 py-20 md:py-28 border-t border-[var(--line)]">
       <div className="max-w-6xl mx-auto">
-        <h2 className="font-serif-display text-4xl md:text-5xl text-[var(--ink)] text-center leading-tight">
-          What Our Guests Say
-        </h2>
+        <ScrollReveal direction="down">
+          <h2 className="font-serif-display text-4xl md:text-5xl text-[var(--ink)] text-center leading-tight">
+            What Our Guests Say
+          </h2>
+        </ScrollReveal>
 
-        <div className="mt-10 flex flex-col gap-5 rounded-2xl border border-[var(--line)] bg-white px-6 py-5 shadow-[0_8px_30px_rgba(24,24,19,0.06)] md:flex-row md:items-center md:justify-between">
+        <ScrollReveal direction="up" delay={100}>
+          <div className="mt-10 flex flex-col gap-5 rounded-2xl border border-[var(--line)] bg-white px-6 py-5 shadow-[0_8px_30px_rgba(24,24,19,0.06)] md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-4 md:gap-6">
             <span className="font-display text-4xl font-extrabold text-[var(--ink)] leading-none">
               4.8
@@ -133,9 +137,11 @@ export function TestimonialsSection() {
           >
             Write a review
           </a>
-        </div>
+          </div>
+        </ScrollReveal>
 
-        <div className="relative mt-10">
+        <ScrollReveal direction="up" delay={200}>
+          <div className="relative mt-10">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-12 bg-gradient-to-r from-[var(--cream)] to-transparent md:block" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-12 bg-gradient-to-l from-[var(--cream)] to-transparent md:block" />
 
@@ -209,7 +215,8 @@ export function TestimonialsSection() {
               </svg>
             </button>
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

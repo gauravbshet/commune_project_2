@@ -4,7 +4,15 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import heroImage from "../../images/hero.jpeg";
 
-const NAV = ["Cottages", "Restaurant", "Wellness & Spa", "About Us", "Careers"];
+const NAV = [
+  "Home",
+  "Our Stories",
+  "Rooms",
+  "Workation",
+  "Gallery",
+  "FAQ's",
+  "Contact Us",
+];
 
 type HeroPhase = "intro" | "zoom" | "reveal";
 
@@ -33,8 +41,8 @@ export function HeroSection() {
             : "-translate-y-4 opacity-0 pointer-events-none"
         }`}
       >
-        <span className="font-display text-xl tracking-wide">HUSH</span>
-        <nav className="hidden md:flex items-center gap-8 text-sm tracking-wide">
+        <span className="font-display text-xl tracking-wide">Commune 18</span>
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-sm tracking-wide">
           {NAV.map((item) => (
             <a key={item} href="#" className="hover:text-[var(--amber)] transition-colors">
               {item}
@@ -43,7 +51,7 @@ export function HeroSection() {
         </nav>
         <a
           href="#"
-          className="hidden md:inline-flex items-center gap-2 text-sm tracking-wide border-b border-white/40 pb-0.5 hover:border-[var(--amber)] hover:text-[var(--amber)] transition-colors"
+          className="hidden lg:inline-flex items-center gap-2 text-sm tracking-wide border-b border-white/40 pb-0.5 hover:border-[var(--amber)] hover:text-[var(--amber)] transition-colors"
         >
           Check availability <span className="text-[var(--amber)]">●</span>
         </a>
@@ -57,7 +65,7 @@ export function HeroSection() {
         >
           <Image
             src={heroImage}
-            alt="HUSH retreat nestled in nature"
+            alt="Commune 18 retreat nestled in nature"
             fill
             priority
             sizes="100vw"
@@ -87,12 +95,6 @@ export function HeroSection() {
             Secluded cottages in nature, where everything is under control — even during
             blackouts.
           </p>
-          <a
-            href="#cottages"
-            className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-semibold tracking-wide text-[var(--ink)] hover:bg-[var(--amber-dark)] transition-colors"
-          >
-            See price &amp; stay
-          </a>
         </div>
 
         <div

@@ -2,6 +2,8 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { HeroSection } from "@/components/HeroSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { Footer } from "@/components/Footer";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 const COTTAGES = [
   "Pine Haven",
@@ -82,33 +84,41 @@ export default function Home() {
       {/* INTRO + STATS */}
       <section className="px-6 md:px-12 py-20 md:py-28">
         <div className="grid md:grid-cols-2 gap-10 md:gap-16">
-          <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">
-            <span className="text-[var(--amber)]">Commune 18</span> is where the
-            Western Ghats become your private escape.
-          </h2>
-          <p className="text-[var(--ink-soft)] text-base md:text-lg normal-case leading-relaxed self-end">
-            Discover a destination where tropical forests, misty mountains, and
-            contemporary luxury exist in perfect harmony. Thoughtfully crafted
-            villas, rejuvenating wellness experiences, curated adventures, and warm
-            hospitality come together to create an unforgettable retreat in the heart
-            of Chikmagalur.
-          </p>
+          <ScrollReveal direction="left">
+            <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">
+              <span className="text-[var(--amber)]">Commune 18</span> is where the
+              Western Ghats become your private escape.
+            </h2>
+          </ScrollReveal>
+          <ScrollReveal direction="right" delay={120}>
+            <p className="text-[var(--ink-soft)] text-base md:text-lg normal-case leading-relaxed self-end">
+              Discover a destination where tropical forests, misty mountains, and
+              contemporary luxury exist in perfect harmony. Thoughtfully crafted
+              villas, rejuvenating wellness experiences, curated adventures, and warm
+              hospitality come together to create an unforgettable retreat in the heart
+              of Chikmagalur.
+            </p>
+          </ScrollReveal>
         </div>
 
-        <div className="mt-14 grid grid-cols-3 gap-8 max-w-xl">
-          <Stat value="9.8" label="Rated on Booking" />
-          <Stat value="24/7" label="Fully autonomous" />
-          <Stat value="30 km" label="Located in Chikmagalur" />
-        </div>
+        <ScrollReveal direction="up" delay={200}>
+          <div className="mt-14 grid grid-cols-3 gap-8 max-w-xl">
+            <Stat value="9.8" label="Rated on Booking" />
+            <Stat value="24/7" label="Fully autonomous" />
+            <Stat value="30 km" label="Located in Chikmagalur" />
+          </div>
+        </ScrollReveal>
       </section>
 
       {/* ATMOSPHERE GALLERY */}
       <section className="px-6 md:px-12 pb-20 md:pb-28">
-        <p className="text-xs tracking-widest text-[var(--ink-soft)] mb-6">
-          FEEL OUR ATMOSPHERE
-        </p>
+        <ScrollReveal direction="down">
+          <p className="text-xs tracking-widest text-[var(--ink-soft)] mb-6">
+            FEEL OUR ATMOSPHERE
+          </p>
+        </ScrollReveal>
         <div className="grid md:grid-cols-[1fr_1.4fr_1fr] gap-4">
-          <div className="rounded-2xl overflow-hidden h-64 md:h-auto">
+          <ScrollReveal direction="left" className="rounded-2xl overflow-hidden h-64 md:h-auto">
             <Image
               src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
               alt="Outdoor fire pit and hot tub at dusk"
@@ -116,8 +126,8 @@ export default function Home() {
               height={600}
               className="h-full w-full object-cover"
             />
-          </div>
-          <div className="flex flex-col items-center justify-center text-center">
+          </ScrollReveal>
+          <ScrollReveal direction="up" delay={100} className="flex flex-col items-center justify-center text-center">
             <h3 className="font-display text-3xl md:text-4xl font-extrabold leading-tight">
               A Place For
               <br />
@@ -132,8 +142,8 @@ export default function Home() {
             >
               Choose your Stay
             </a>
-          </div>
-          <div className="rounded-2xl overflow-hidden h-64 md:h-auto">
+          </ScrollReveal>
+          <ScrollReveal direction="right" delay={200} className="rounded-2xl overflow-hidden h-64 md:h-auto">
             <Image
               src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80"
               alt="Guest reading on a cottage balcony"
@@ -141,7 +151,7 @@ export default function Home() {
               height={600}
               className="h-full w-full object-cover"
             />
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -149,35 +159,41 @@ export default function Home() {
       <FeatureRow
         eyebrow={null}
         title="A Refined Restaurant Experience to Savor"
-        copy="This restaurant on-property offers a curated menu rooted in quality and simplicity. Meals can also be delivered directly to your cottage — so you never have to leave your quiet space."
+        copy="Every meal at Commune 18 is thoughtfully prepared using the freshest local ingredients and inspired by the rich culinary traditions of Chikmagalur. From wholesome breakfasts to elegant dinners, our curated menu celebrates authentic flavors with a contemporary touch. Enjoy a memorable dining experience in our tranquil restaurant, or have your favorite dishes delivered directly to your private villa or cottage — allowing you to indulge in exceptional cuisine without leaving the comfort of your peaceful retreat."
         img="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80"
         imgAlt="Plated fine-dining dish with herb garnish"
         reverse
+        titleClassName="max-w-xl"
+        copyClassName="text-base max-w-2xl"
       />
 
       {/* WELLNESS & SPA */}
       <FeatureRow
         eyebrow={null}
         title="Wellness & Spa for True Restoration"
-        copy="A selection of rituals for real wellness: deep recovery, hot stone work, calm sauna treatment, and pool — all curated to restore body and mind."
+        copy="Experience a sanctuary where every ritual is designed to restore balance. From soothing spa therapies and calming sauna sessions to refreshing poolside moments and mindful wellness experiences, every detail at Commune 18 is crafted to rejuvenate your body, calm your mind, and awaken your senses."
         img="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80"
         imgAlt="Guest receiving a hot stone massage"
+        titleClassName="max-w-xl"
+        copyClassName="text-base max-w-2xl"
       />
 
       {/* ACTIVITIES — STORYTELLING */}
       <section className="border-t border-[var(--line)] px-6 md:px-14 lg:px-24">
         {/* Prelude */}
-        <div className="max-w-6xl pt-24 pb-16">
-          <p className="text-xs tracking-widest text-[var(--amber)] mb-4">
-            YOUR DAYS HERE
-          </p>
-          <h2 className="text-4xl md:text-6xl font-extrabold max-w-2xl leading-[0.95]">
-            Make Your Stay Memorable
-          </h2>
-          <p className="mt-6 max-w-lg text-sm text-[var(--ink-soft)] normal-case leading-relaxed">
-            Every hour at HUSH unfolds at your own pace. Here is how a day might look — not a schedule, just a story waiting to happen.
-          </p>
-        </div>
+        <ScrollReveal direction="up">
+          <div className="max-w-6xl pt-24 pb-16">
+            <p className="text-xs tracking-widest text-[var(--amber)] mb-4">
+              YOUR DAYS HERE
+            </p>
+            <h2 className="text-4xl md:text-6xl font-extrabold max-w-2xl leading-[0.95]">
+              Make Your Stay Memorable
+            </h2>
+            <p className="mt-6 max-w-lg text-sm text-[var(--ink-soft)] normal-case leading-relaxed">
+              Every hour at HUSH unfolds at your own pace. Here is how a day might look — not a schedule, just a story waiting to happen.
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Chapter 1 — The Water */}
         <div className="space-y-6">
@@ -229,7 +245,8 @@ export default function Home() {
         />
         </div>
 
-        <div className="flex justify-center py-16 md:py-24">
+        <ScrollReveal direction="up" delay={100}>
+          <div className="flex justify-center py-16 md:py-24">
           <a
             href="#"
             className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-[var(--ink)]/10 bg-[var(--amber)] px-10 py-4 text-sm font-semibold tracking-[0.12em] uppercase text-[var(--ink)] shadow-[0_12px_40px_rgba(217,147,39,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--amber-dark)] hover:shadow-[0_18px_50px_rgba(217,147,39,0.35)]"
@@ -254,16 +271,20 @@ export default function Home() {
               </svg>
             </span>
           </a>
-        </div>
+          </div>
+        </ScrollReveal>
       </section>
 
       {/* EXPLORE COTTAGES */}
       <section id="cottages" className="px-6 md:px-12 py-20 md:py-28 border-t border-[var(--line)]">
-        <h2 className="text-2xl md:text-3xl font-extrabold mb-12">
-          Explore Our Cottages
-        </h2>
+        <ScrollReveal direction="down">
+          <h2 className="text-2xl md:text-3xl font-extrabold mb-12">
+            Explore Our Cottages
+          </h2>
+        </ScrollReveal>
         <div className="grid md:grid-cols-[220px_1fr] gap-10 items-start">
-          <ul className="flex flex-col">
+          <ScrollReveal direction="left">
+            <ul className="flex flex-col">
             {COTTAGES.map((name, i) => (
               <li
                 key={name}
@@ -275,84 +296,34 @@ export default function Home() {
                 {name}
               </li>
             ))}
-          </ul>
+            </ul>
+          </ScrollReveal>
 
-          <div className="relative rounded-2xl overflow-hidden h-[420px]">
-            <Image
-              src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1400&q=80"
-              alt="Pine Haven cottage exterior in the forest"
-              fill
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-            <div className="absolute left-6 top-6 text-white font-display text-2xl font-bold">
-              Pine Haven
+          <ScrollReveal direction="right" delay={120}>
+            <div className="relative rounded-2xl overflow-hidden h-[420px]">
+              <Image
+                src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1400&q=80"
+                alt="Pine Haven cottage exterior in the forest"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+              <div className="absolute left-6 top-6 text-white font-display text-2xl font-bold">
+                Pine Haven
+              </div>
+              <div className="absolute left-6 bottom-6 flex items-center gap-6 text-white text-xs">
+                <span>Guests 4</span>
+                <span>Bedroom 2</span>
+                <span>From $325 / night</span>
+              </div>
             </div>
-            <div className="absolute left-6 bottom-6 flex items-center gap-6 text-white text-xs">
-              <span>Guests 4</span>
-              <span>Bedroom 2</span>
-              <span>From $325 / night</span>
-            </div>
-            <a
-              href="#"
-              className="absolute right-6 bottom-6 inline-flex items-center gap-2 rounded-full bg-[var(--amber)] px-5 py-2.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--amber-dark)] transition-colors"
-            >
-              Book details
-            </a>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       <TestimonialsSection />
 
-      {/* FOOTER */}
-      <footer className="bg-gradient-to-b from-[var(--footer)] to-[var(--footer-deep)] text-white/70 px-6 md:px-12 py-16">
-        <div className="grid md:grid-cols-[1fr_1fr_1fr] gap-12">
-          <div>
-            <span className="font-display text-3xl text-white">HUSH</span>
-            <p className="mt-4 text-xs normal-case max-w-xs">
-              Kyiv Oblast, Ukraine
-              <br />
-              Vorzel, Kombainerov St, 6
-            </p>
-          </div>
-          <div>
-            <p className="text-xs tracking-widest text-white/40 mb-4">MENU</p>
-            <ul className="flex flex-col gap-2 text-sm">
-              {["Cottages", "Restaurant", "Wellness & Spa", "About Us"].map(
-                (item) => (
-                  <li key={item}>
-                    <a href="#" className="hover:text-[var(--amber)] transition-colors">
-                      {item}
-                    </a>
-                  </li>
-                )
-              )}
-            </ul>
-          </div>
-          <div>
-            <p className="text-xs tracking-widest text-white/40 mb-4">CONTACTS</p>
-            <ul className="flex flex-col gap-2 text-sm normal-case">
-              <li>+380 44 123 4567</li>
-              <li>stay@hushretreat.com</li>
-            </ul>
-            <a
-              href="#"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--amber)] px-5 py-2.5 text-xs font-semibold text-[var(--ink)] hover:bg-[var(--amber-dark)] transition-colors"
-            >
-              Check availability
-            </a>
-          </div>
-        </div>
-        <div className="mt-16 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-[11px] text-white/30 border-t border-white/10 pt-6">
-          <span>© {new Date().getFullYear()} HUSH Retreat. All rights reserved.</span>
-          <div className="flex gap-4">
-            <a href="#" className="hover:text-[var(--amber)] transition-colors">Instagram</a>
-            <a href="#" className="hover:text-[var(--amber)] transition-colors">Facebook</a>
-            <a href="#" className="hover:text-[var(--amber)] transition-colors">Telegram</a>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }
@@ -376,14 +347,16 @@ function StoryChapter({
   imgAlt: string;
   flip: boolean;
 }) {
+  const textDirection = flip ? "right" : "left";
+  const imageDirection = flip ? "left" : "right";
+
   return (
     <div
       className={`grid md:grid-cols-2 min-h-[520px] overflow-hidden rounded-2xl ${
         flip ? "md:[&>div:first-child]:order-2" : ""
       }`}
     >
-      {/* Text side */}
-      <div className="flex flex-col justify-center px-8 md:px-16 py-16 relative">
+      <ScrollReveal direction={textDirection} className="flex flex-col justify-center px-8 md:px-16 py-16 relative">
         <span className="font-display text-[120px] font-extrabold text-[var(--ink)]/[0.04] leading-none select-none absolute top-8 left-8 md:left-12">
           {chapter}
         </span>
@@ -402,11 +375,10 @@ function StoryChapter({
         <p className="mt-8 text-[11px] tracking-widest text-[var(--ink-soft)]/50 relative">
           {tag.toUpperCase()}
         </p>
-      </div>
-      {/* Image side */}
-      <div className="relative min-h-[320px] md:min-h-0">
+      </ScrollReveal>
+      <ScrollReveal direction={imageDirection} delay={120} className="relative min-h-[320px] md:min-h-0">
         <Image src={img} alt={imgAlt} fill className="object-cover" />
-      </div>
+      </ScrollReveal>
     </div>
   );
 }
@@ -531,6 +503,8 @@ function FeatureRow({
   img,
   imgAlt,
   reverse,
+  titleClassName = "max-w-sm",
+  copyClassName = "text-sm max-w-md",
 }: {
   eyebrow: string | null;
   title: string;
@@ -538,30 +512,31 @@ function FeatureRow({
   img: string;
   imgAlt: string;
   reverse?: boolean;
+  titleClassName?: string;
+  copyClassName?: string;
 }) {
+  const textDirection = reverse ? "right" : "left";
+  const imageDirection = reverse ? "left" : "right";
+
   return (
     <section className="px-6 md:px-12 py-16 md:py-24">
       <div
-        className={`grid md:grid-cols-2 gap-10 md:gap-16 items-center ${reverse ? "" : "md:[&>div:first-child]:order-2"
+        className={`mx-auto max-w-7xl grid md:grid-cols-[1.1fr_0.9fr] gap-10 md:gap-16 items-center ${reverse ? "" : "md:[&>div:first-child]:order-2"
           }`}
       >
-        <div>
-          <h2 className="text-3xl md:text-4xl font-extrabold leading-tight max-w-sm">
-            {title}
-          </h2>
-          <p className="mt-5 max-w-sm text-sm text-[var(--ink-soft)] normal-case leading-relaxed">
-            {copy}
-          </p>
-          <a
-            href="#"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--amber)] px-6 py-3 text-sm font-semibold text-[var(--ink)] hover:bg-[var(--amber-dark)] transition-colors"
-          >
-            Book details
-          </a>
-        </div>
-        <div className="relative rounded-2xl overflow-hidden h-72 md:h-96">
+        <ScrollReveal direction={textDirection}>
+          <div>
+            <h2 className={`text-3xl md:text-4xl font-extrabold leading-tight ${titleClassName}`}>
+              {title}
+            </h2>
+            <p className={`mt-5 text-[var(--ink-soft)] normal-case leading-relaxed ${copyClassName}`}>
+              {copy}
+            </p>
+          </div>
+        </ScrollReveal>
+        <ScrollReveal direction={imageDirection} delay={120} className="relative rounded-2xl overflow-hidden h-72 md:h-96">
           <Image src={img} alt={imgAlt} fill className="object-cover" />
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
