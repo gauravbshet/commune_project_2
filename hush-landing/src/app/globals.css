@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f7f4ee;
+  --ink: #181813;
+  --ink-soft: #4a473f;
+  --amber: #d99327;
+  --amber-dark: #b87a1c;
+  --footer: #223a2c;
+  --footer-deep: #152a1e;
+  --forest: #2d5238;
+  --forest-mid: #356244;
+  --line: #e4e0d4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, "Inter", sans-serif;
+}
+
+.font-serif-display {
+  font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.font-display {
+  font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 900;
+}
+
+h1, h2, h3, .display {
+  font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
